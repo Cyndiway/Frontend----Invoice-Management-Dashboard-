@@ -1,0 +1,426 @@
+/* CSS Reset and Global Styles */
+:root {
+  --primary-color: #2563eb; /* Blue-700 */
+  --primary-light: #60a5fa; /* Blue-400 */
+  --text-color: #1f2937; /* Gray-800 */
+  --bg-light: #f9fafb; /* Gray-50 */
+  --border-color: #e5e7eb; /* Gray-200 */
+  --paid-color: #10b981; /* Green-500 */
+  --pending-color: #f59e0b; /* Yellow-500 */
+  --overdue-color: #ef4444; /* Red-500 */
+  --paid-bg: #d1fae5;
+  --pending-bg: #fffbe6;
+  --overdue-bg: #fee2e2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Utility Classes */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  user-select: none;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+
+/* Header */
+.header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Main Layout */
+.dashboard-container {
+  display: flex;
+  padding: 24px;
+  gap: 24px;
+  min-height: calc(100vh - 70px); /* Adjust for header height */
+}
+
+/* Filters Sidebar */
+.filters-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.filter-section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 5px;
+}
+
+.filter-section label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.filter-section input[type="checkbox"] {
+  accent-color: var(--primary-color);
+  width: 16px;
+  height: 16px;
+}
+
+/* Invoice List */
+.invoice-list-container {
+  flex-grow: 1;
+  width: 100%;
+  max-width: 600px; /* Max width for list on desktop */
+}
+.invoice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invoice-item {
+  display: grid;
+  grid-template-columns: 1fr 100px 120px 24px;
+  align-items: center;
+  padding: 12px 16px;
+  border-left: 5px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.invoice-item:hover {
+  background-color: #f3f4f6;
+}
+
+.invoice-item.active {
+  border-left: 5px solid var(--primary-color);
+  background-color: #eff6ff; /* Blue-50 */
+}
+
+.invoice-item-info strong {
+  display: block;
+  font-weight: 600;
+}
+
+.invoice-item-info span {
+  color: #6b7280; /* Gray-500 */
+  font-size: 0.8rem;
+}
+
+.invoice-item-amount {
+  font-weight: 700;
+  text-align: right;
+}
+p {
+  text-align: center;
+  color: #6b7280;
+  margin-top: 20px;
+}
+.detailClientName {
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+/* Status Tag Styles */
+.status-tag {
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 0.75rem;
+  width: 80px;
+  justify-self: center;
+}
+
+.status-Paid {
+  background-color: var(--paid-bg);
+  color: var(--paid-color);
+}
+
+.status-Pending {
+  background-color: var(--pending-bg);
+  color: var(--pending-color);
+}
+
+.status-Overdue {
+  background-color: var(--overdue-bg);
+  color: var(--overdue-color);
+}
+
+/* Invoice Detail Preview */
+.invoice-detail {
+  width: 450px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  position: sticky;
+  top: 0; /* Sticky position for detail view */
+  align-self: flex-start;
+}
+
+#detailContent {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 16px;
+}
+
+.detail-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.detail-meta p {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.detail-meta strong {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Div-based table styles (mimics table layout) */
+.div-table {
+  width: 100%;
+  background: transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.95rem;
+}
+
+/* Header row */
+.div-table-header {
+  display: grid;
+  grid-template-columns: 1fr 70px 120px 120px; /* adjust column widths */
+  gap: 12px;
+  align-items: center;
+  padding: 10px 6px;
+  background: transparent;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.div-table-cell {
+  padding: 6px 8px;
+  word-break: break-word;
+}
+
+/* Header cell styling */
+.div-table-header .div-table-cell.header {
+  font-weight: 700;
+  color: #6b7280;
+  font-size: 0.9rem;
+  text-transform: none;
+}
+
+/* Body rows */
+.div-table-body .div-table-row {
+  display: grid;
+  grid-template-columns: 1fr 70px 120px 120px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 6px;
+  border-bottom: 1px solid #f3f4f6;
+  background: #fff;
+  transition: background-color 0.15s ease;
+}
+
+/* Last row: remove bottom border */
+.div-table-body .div-table-row:last-child {
+  border-bottom: none;
+}
+
+/* Hover and active */
+.div-table-body .div-table-row:hover {
+  background-color: #f8fafc; /* subtle hover */
+}
+
+.div-table-body .div-table-row .div-table-cell.amount,
+.div-table-body .div-table-row .div-table-cell.total {
+  text-align: right;
+  font-weight: 600;
+}
+
+.detail-total {
+  text-align: right;
+  padding-top: 15px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--overdue-color);
+}
+
+.action-button-container {
+  display: flex;
+  gap: 10px;
+}
+.action-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.action-button:hover {
+  background-color: var(--primary-light);
+}
+
+.card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.icon-small {
+  font-size: 16px;
+}
+
+#noInvoiceSelected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  min-height: 200px;
+  color: #9ca3af;
+}
+
+#noInvoiceSelected .material-symbols-outlined {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .filters-sidebar {
+    width: 100%;
+    order: 1; /* Move filters to top on mobile */
+  }
+
+  .invoice-list-container {
+    max-width: 100%;
+    order: 2;
+  }
+
+  .invoice-detail {
+    width: 100%;
+    order: 3;
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .invoice-item {
+    grid-template-columns: 1fr 80px; /* Simplify list view */
+    gap: 10px;
+  }
+
+  .invoice-item-amount {
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    text-align: right;
+  }
+
+  .status-tag {
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    justify-self: end;
+    width: 70px;
+  }
+
+  .material-symbols-outlined:last-child {
+    display: none; /* Hide arrow on small screen to save space */
+  }
+
+  .div-table-header,
+  .div-table-body .div-table-row {
+    grid-template-columns: 1fr 60px; /* collapse columns on very small screens */
+    gap: 8px;
+  }
+
+  .div-table-header .div-table-cell.header:nth-child(3),
+  .div-table-header .div-table-cell.header:nth-child(4),
+  .div-table-body .div-table-row .div-table-cell:nth-child(3),
+  .div-table-body .div-table-row .div-table-cell:nth-child(4) {
+    display: none;
+  }
+
+  .div-table-body .div-table-row .div-table-cell.amount {
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    text-align: right;
+  }
+}
